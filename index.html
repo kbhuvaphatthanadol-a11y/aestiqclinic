@@ -1,0 +1,814 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="th"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;AESTIQ CLINIC: มิติใหม่แห่งความงามที่คุณเลือกได้&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Noto+Sans+Thai:wght@100..900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'navy-dark': '#0A1930',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'navy-light': '#152C4E',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'gold-accent': '#E6B333',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'gray-light': '#F5F5F5',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Noto Sans Thai', 'Inter', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>animation: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'fade-in-up': 'fadeInUp 0.8s ease-out forwards',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'pulse-once': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) 1',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>keyframes: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>fadeInUp: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%': { opacity: '0', transform: 'translateY(20px)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'100%': { opacity: '1', transform: 'translateY(0)' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pulse: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%, 100%': { opacity: '1', transform: 'scale(1)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'50%': { opacity: '0.8', transform: 'scale(1.03)' }</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Noto Sans Thai', 'Inter', 'sans-serif'; background-color: #F5F5F5; scroll-behavior: smooth; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Page Transitions */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.page-section { display: none; animation: fadeIn 0.5s ease-in-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.page-section.active { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Hero Backgrounds */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-hero-main { background-image: url(https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/FB_IMG_1762884894987.jpg); background-size: cover; background-position: center; background-attachment: fixed; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-hero-nose { background-image: url(https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/FB_IMG_1762884894987.jpg); background-size: cover; background-position: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-hero-trust { background-image: url(https://placehold.co/1920x400/152C4E/E6B333?text=Trusted+Standards); background-size: cover; background-position: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-hero-gallery { background-image: url(https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885695543.jpg); background-size: cover; background-position: center; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 48, 0.85); z-index: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hero-content { position: relative; z-index: 2; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* CTA &amp; Cards */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.cta-bg { background-image: url('https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/AESTIQ-CLINIC-logo_Final_FB_Profile02.jpg'); background-size: cover; background-position: center; position: relative; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.cta-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 48, 0.9); }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header-logo { height: 48px; width: auto; } @media (min-width: 768px) { .header-logo { height: 60px; } }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hero-logo { width: 150px; height: auto; margin: 0 auto 20px; filter: drop-shadow(0 0 10px rgba(230, 179, 51, 0.3)); } @media (min-width: 768px) { .hero-logo { width: 220px; } }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Gallery */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gallery-item-image-wrapper { position: relative; overflow: hidden; border-radius: 1rem; width: 100%; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.swiper-slide .gallery-item-image-wrapper { height: 380px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gallery-item-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gallery-item:hover .gallery-item-image { transform: scale(1.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.image-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.6); color: #E6B333; opacity: 0; transition: opacity 0.3s; font-size: 1.25rem; font-weight: 700; backdrop-filter: blur(2px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gallery-item:hover .image-overlay { opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.team-image { width: 100%; height: 350px; object-fit: cover; object-position: center top; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* AI &amp; Utils */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html { scroll-padding-top: 80px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#ai-submit-btn .spinner, #ai-image-submit-btn .spinner { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#ai-submit-btn.loading .spinner, #ai-image-submit-btn.loading .spinner { display: inline-block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#ai-submit-btn.loading .btn-text, #ai-image-submit-btn.loading .btn-text { display: none; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Social &amp; Reviews */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.social-card { background: #ffffff; border-radius: 1rem; overflow: hidden; border: 1px solid #e0e0e0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.social-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.review-card { background: #fff; border-radius: 1rem; padding: 2.5rem; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; width: 100%; min-height: 380px; display: flex; flex-direction: column; justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.swiper-pagination-bullet-active { background-color: #E6B333; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.revision-card { border-left: 5px solid #E6B333; transition: all 0.3s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.revision-card:hover { box-shadow: 0 10px 20px rgba(10, 25, 48, 0.1); transform: translateY(-5px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trust-icon { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-navy-dark flex flex-col min-h-screen"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Navigation (Sticky) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-navy-dark shadow-lg sticky top-0 z-50 transition-all duration-300" id="main-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between h-16 md:h-20"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Logo: Click to go Home --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('home')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/AESTIQ-CLINIC-logo_Final_PNG.png" alt="AESTIQ CLINIC Logo" class="header-logo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Desktop Menu --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;nav class="hidden md:flex md:space-x-6 lg:space-x-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;หน้าแรก&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home', 'about')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;เกี่ยวกับเรา&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('partners')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;มาตรฐาน &amp; พันธมิตร&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home', 'services')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;บริการ&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('nose')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;เคสแก้จมูก&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home', 'team')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;ทีมงาน&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('gallery')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;ผลงาน&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home', 'contact')" class="text-gray-light hover:text-gold-accent transition duration-300 font-medium text-sm lg:text-base relative group"&gt;ติดต่อเรา&lt;span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-accent transition-all duration-300 group-hover:w-full"&gt;&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://aestiqclinic.jeracloud.com/patient/add-patient-link?t=eae88360-201e-4013-a2b4-06a8d3799b71" target="_blank" class="hidden md:inline-block bg-gold-accent text-navy-dark font-bold py-2 px-6 rounded-full shadow-lg hover:bg-white hover:text-navy-dark transition duration-300 text-sm transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ลงทะเบียนนัดหมาย</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="mobile-menu-btn" class="md:hidden text-gold-accent hover:text-white focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-bars text-2xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Mobile Menu --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-gold-accent/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="px-4 pt-2 pb-4 space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home')" class="block text-gray-light hover:text-gold-accent px-3 py-2"&gt;หน้าแรก&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="javascript:void(0)" onclick="navigateTo('partners')" class="block text-gray-light hover:text-gold-accent px-3 py-2"&gt;มาตรฐาน &amp; พันธมิตร&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="javascript:void(0)" onclick="navigateTo('nose')" class="block text-gray-light hover:text-gold-accent px-3 py-2"&gt;เคสแก้จมูก&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="javascript:void(0)" onclick="navigateTo('gallery')" class="block text-gray-light hover:text-gold-accent px-3 py-2"&gt;ผลงาน&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="javascript:void(0)" onclick="navigateTo('home', 'contact')" class="block text-gray-light hover:text-gold-accent px-3 py-2"&gt;ติดต่อเรา&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- --- PAGE CONTENT WRAPPER --- --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main id="app-content" class="flex-grow"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- PAGE 1: HOME (หน้าหลัก) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="page-home" class="page-section active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Hero --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="hero-section bg-hero-main relative py-20 md:py-32 flex items-center justify-center min-h-[600px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-content text-center px-4 w-full max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="animate-fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/AESTIQ-CLINIC-logo_Final_PNG.png" alt="AESTIQ Logo" class="hero-logo mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-gold-accent mb-4 leading-tight drop-shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>AESTIQ CLINIC&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-white text-2xl sm:text-4xl lg:text-5xl mt-2 block font-medium"&gt;มิติใหม่แห่งความงามที่คุณ กำหนดได้&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-24 h-1 bg-gold-accent mx-auto my-6 rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-lg sm:text-xl text-gray-300 mb-10 font-light"&gt;ยกระดับมาตรฐานความงามในภูมิภาค ด้วยทีมแพทย์และเภสัชกรผู้เชี่ยวชาญ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-col sm:flex-row justify-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="navigateTo('home', 'services')" class="bg-gold-accent text-navy-dark font-bold py-3 px-8 rounded-full shadow-xl hover:bg-white transition transform hover:-translate-y-1"&gt;สำรวจบริการ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="https://aestiqclinic.jeracloud.com/patient/add-patient-link?t=eae88360-201e-4013-a2b4-06a8d3799b71" target="_blank" class="bg-transparent border-2 border-gold-accent text-gold-accent font-bold py-3 px-8 rounded-full shadow-xl hover:bg-gold-accent hover:text-navy-dark transition"&gt;นัดหมายออนไลน์&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- About --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="about" class="bg-white py-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="order-2 md:order-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="inline-block bg-navy-dark text-gold-accent text-xs font-bold px-3 py-1 rounded-full mb-4"&gt;SINCE 2021&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-3xl font-bold text-navy-dark mb-2"&gt;เกี่ยวกับ AESTIQ CLINIC&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-lg font-semibold text-gold-accent mb-4"&gt;บริหารงานโดย บริษัท เอสทีค คลินิกเวชกรรม จำกัด&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 mb-4 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Aestiq Clinic ดำเนินการภายใต้มาตรฐานสถานพยาบาลที่ถูกต้องตามกฎหมาย โดย &lt;strong&gt;บริษัท เอสทีค คลินิกเวชกรรม จำกัด&lt;/strong&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>มุ่งมั่นยกระดับมาตรฐานความงามในระดับภูมิภาค ด้วยทีมแพทย์และเภสัชกรผู้เชี่ยวชาญที่มีใบประกอบวิชาชีพถูกต้อง</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 mb-6 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>เราให้ความสำคัญสูงสุดกับ &lt;strong&gt;"ความปลอดภัย"&lt;/strong&gt; และ &lt;strong&gt;"ผลลัพธ์ที่เป็นธรรมชาติ"&lt;/strong&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>เลือกใช้เฉพาะยาและเครื่องมือแพทย์ที่ผ่านการรับรองจาก อย. ไทย และมาตรฐานสากล (US FDA) ตรวจสอบได้ทุกชิ้น<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>เพื่อให้คุณมั่นใจในทุกขั้นตอนการรักษา</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-4 mb-8 text-sm text-navy-dark font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center bg-gray-50 px-3 py-2 rounded-lg border border-gray-100"&gt;&lt;i class="fa-solid fa-hospital-user text-gold-accent mr-2"&gt;&lt;/i&gt; ใบอนุญาตสถานพยาบาลถูกต้อง&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center bg-gray-50 px-3 py-2 rounded-lg border border-gray-100"&gt;&lt;i class="fa-solid fa-user-doctor text-gold-accent mr-2"&gt;&lt;/i&gt; แพทย์ผู้เชี่ยวชาญดูแลทุกเคส&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="navigateTo('home', 'contact')" class="bg-navy-dark text-white py-3 px-8 rounded-full hover:bg-gold-accent transition duration-300 transform hover:scale-105 shadow-lg"&gt;นัดหมายปรึกษาแพทย์&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="order-1 md:order-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute -inset-1 bg-gradient-to-r from-gold-accent to-navy-light rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/FB_IMG_1762884888872.jpg" class="relative rounded-2xl shadow-xl w-full hover:scale-[1.01] transition duration-500 object-cover h-[400px]"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Trust Badge Overlay --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-lg flex items-center gap-3 animate-fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-green-100 p-2 rounded-full text-green-600"&gt;&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-xs text-gray-500"&gt;Verified Clinic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-sm font-bold text-navy-dark"&gt;สถานพยาบาลเชื่อถือได้&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- CTA to Partners --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-gray-50 py-16 text-center border-t border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-navy-dark mb-4"&gt;มาตรฐานและความเชื่อมั่น&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-600 max-w-2xl mx-auto mb-8"&gt;เราเลือกใช้ผลิตภัณฑ์ที่ผ่านการรับรองมาตรฐานระดับสากล (US FDA / อย. ไทย) เท่านั้น&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="navigateTo('partners')" class="bg-navy-dark text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gold-accent hover:text-navy-dark transition transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ดูรายชื่อพันธมิตรและมาตรฐาน &lt;i class="fa-solid fa-arrow-right ml-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Services --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="services" class="bg-white py-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-navy-dark mb-12"&gt;บริการของเรา&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid md:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-8 rounded-xl shadow-md border-t-4 border-navy-dark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-laser-pointer text-4xl text-gold-accent mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-bold mb-2"&gt;เลเซอร์และผิวหนัง&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;ดูแลปัญหาผิว รอยสิว ฝ้า กระ ด้วยเทคโนโลยีทันสมัย&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-8 rounded-xl shadow-md border-t-4 border-navy-dark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-syringe text-4xl text-gold-accent mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-bold mb-2"&gt;ปรับรูปหน้า&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;Botox®, Filler ปรับมิติใบหน้าให้สวยสมส่วน&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-8 rounded-xl shadow-md border-t-4 border-navy-dark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-spa text-4xl text-gold-accent mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-bold mb-2"&gt;ทรีทเมนท์&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;บำรุงผิวล้ำลึกและเวชศาสตร์ชะลอวัย&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- AI Features --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-gray-light py-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-navy-dark mb-8"&gt;AI อัจฉริยะช่วยประเมิน&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-8 rounded-2xl shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg mb-4"&gt;&lt;i class="fa-regular fa-comments text-gold-accent"&gt;&lt;/i&gt; ถาม-ตอบ ข้อสงสัย&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="ai-prompt" rows="3" class="w-full p-3 border rounded-lg mb-4" placeholder="เช่น: โบท็อกซ์อยู่ได้นานแค่ไหน?"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button id="ai-submit-btn" class="bg-navy-dark text-white w-full py-2 rounded-lg hover:bg-gold-accent transition flex justify-center items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="btn-text"&gt;ถาม AI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="spinner"&gt;&lt;i class="fa-solid fa-spinner fa-spin"&gt;&lt;/i&gt; กำลังประมวลผล...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="ai-result-container" class="mt-4 hidden text-left text-sm text-gray-700 bg-gray-50 p-4 rounded border border-gray-200"&gt;&lt;div id="ai-result"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-8 rounded-2xl shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg mb-4"&gt;&lt;i class="fa-solid fa-camera text-gold-accent"&gt;&lt;/i&gt; วิเคราะห์รูปหน้า (Golden Ratio)&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="file" id="ai-image-input" class="w-full mb-4 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gold-accent file:text-navy-dark hover:file:bg-opacity-80" accept="image/*"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button id="ai-image-submit-btn" class="bg-navy-dark text-white w-full py-2 rounded-lg hover:bg-gold-accent transition flex justify-center items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="btn-text"&gt;วิเคราะห์รูปภาพ&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="spinner"&gt;&lt;i class="fa-solid fa-spinner fa-spin"&gt;&lt;/i&gt; กำลังวิเคราะห์...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="ai-image-result-container" class="mt-4 hidden text-left text-sm text-gray-700 bg-gray-50 p-4 rounded border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;img id="ai-image-preview" class="w-full h-48 object-contain mb-4 hidden rounded border border-gray-300 bg-black/5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div id="ai-image-result" class="leading-relaxed"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Team Section (Filtered: Only Service Team &amp; Executive Team) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="team" class="bg-white py-16 md:py-24 border-t border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 3. Service Team --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-3xl font-bold text-navy-dark mb-4"&gt;ทีมบริการของเรา&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-24 h-1 bg-gold-accent mx-auto rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-6 rounded-xl text-center border-t-4 border-gold-accent shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-16 h-16 bg-navy-dark rounded-full flex items-center justify-center text-gold-accent text-2xl mx-auto mb-4"&gt;&lt;i class="fa-solid fa-bed-pulse"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;เจ้าหน้าที่ห้องผ่าตัด&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500 mt-2"&gt;ดูแลความปลอดภัยและปลอดเชื้อ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-6 rounded-xl text-center border-t-4 border-gold-accent shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-16 h-16 bg-navy-dark rounded-full flex items-center justify-center text-gold-accent text-2xl mx-auto mb-4"&gt;&lt;i class="fa-solid fa-spa"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;เจ้าหน้าที่ทรีตเม้น&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500 mt-2"&gt;เชี่ยวชาญด้านการดูแลผิวพรรณ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-6 rounded-xl text-center border-t-4 border-gold-accent shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-16 h-16 bg-navy-dark rounded-full flex items-center justify-center text-gold-accent text-2xl mx-auto mb-4"&gt;&lt;i class="fa-solid fa-headset"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;ทีมที่ปรึกษา&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500 mt-2"&gt;ให้คำแนะนำอย่างจริงใจ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-6 rounded-xl text-center border-t-4 border-gold-accent shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-16 h-16 bg-navy-dark rounded-full flex items-center justify-center text-gold-accent text-2xl mx-auto mb-4"&gt;&lt;i class="fa-solid fa-clipboard-user"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;ทีมต้อนรับ&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500 mt-2"&gt;อำนวยความสะดวกทุกขั้นตอน&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 4. Executive Team --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-3xl font-bold text-navy-dark mb-4"&gt;ทีมผู้บริหาร&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-24 h-1 bg-gold-accent mx-auto rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center mb-16 max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/9F8897C9-3C7E-406A-8EF8-22A482FD39E0.JPG" class="team-image w-full h-80 object-cover group-hover:scale-105 transition duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="p-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h4 class="text-xl font-bold text-navy-dark"&gt;ภก.กาญจน์ชญุตม์ ภูวภัทร์ธนาดล&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-gold-accent text-sm mb-2"&gt;ผู้บริหารและเภสัชกร&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-gray-500"&gt;เชี่ยวชาญด้านเวชภัณฑ์ความงามและเลเซอร์กว่า 5 ปี&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/400x500/152C4E/E6B333?text=Managing+Director" class="team-image w-full h-80 object-cover group-hover:scale-105 transition duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="p-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h4 class="text-xl font-bold text-navy-dark"&gt;นายธีร์ปภัทร์ วสิทธาภิรมย์&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-gold-accent text-sm mb-2"&gt;กรรมการผู้จัดการ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-gray-500"&gt;เชี่ยวชาญด้านกลยุทธ์ธุรกิจคลินิกความงาม&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- PAGE 2: NOSE REVISION (หน้าแก้จมูก) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="page-nose" class="page-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-hero-nose relative py-24 bg-cover bg-center flex items-center justify-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-content px-4 max-w-4xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-4xl md:text-5xl font-bold text-gold-accent mb-4"&gt;คู่มือแก้ไขศัลยกรรมจมูก&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-300 text-lg mb-8"&gt;สัญญาณอันตรายและแนวทางการแก้ไขที่คุณต้องรู้ก่อนสายเกินไป&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="document.getElementById('contact-nose').scrollIntoView({behavior:'smooth'})" class="bg-gold-accent text-navy-dark font-bold py-3 px-8 rounded-full hover:bg-white transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ปรึกษาเคสแก้จมูก</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="py-16 px-4 bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-5xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-gray-50 p-8 rounded-2xl shadow-lg border-l-8 border-gold-accent mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-2xl font-bold text-navy-dark mb-4"&gt;🚨 สัญญาณอันตรายที่ต้องรีบแก้ไข&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="space-y-3 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;i class="fa-solid fa-triangle-exclamation text-red-500 mr-2"&gt;&lt;/i&gt; ปลายจมูกบาง ใส เห็นเนื้อซิลิโคน&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;i class="fa-solid fa-triangle-exclamation text-red-500 mr-2"&gt;&lt;/i&gt; จมูกเอียง เบี้ยว หรือซิลิโคนลอย&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;i class="fa-solid fa-triangle-exclamation text-red-500 mr-2"&gt;&lt;/i&gt; มีอาการบวม แดง อักเสบ เป็นๆ หายๆ&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid md:grid-cols-2 gap-8 mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-6 rounded-xl shadow hover:shadow-lg border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-user-doctor text-4xl text-gold-accent mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold mb-2"&gt;ปรึกษาแพทย์เฉพาะทาง&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;ประเมินโครงสร้างจมูกและเนื้อเยื่ออย่างละเอียดเพื่อวางแผนการรักษาที่ตรงจุด&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-6 rounded-xl shadow hover:shadow-lg border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-wand-magic-sparkles text-4xl text-gold-accent mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold mb-2"&gt;เทคนิค Open Reconstruction&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;แก้ไขโครงสร้างภายใน ยืดผนังกั้นจมูก และใช้กระดูกอ่อนตัวเองเพื่อความปลอดภัย&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="contact-nose" class="bg-navy-dark text-white rounded-2xl p-8 text-center shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-bold text-gold-accent mb-4"&gt;อย่าปล่อยให้ความกังวลทำลายความมั่นใจ&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="mb-8"&gt;ส่งรูปประเมินเบื้องต้นกับทีมแพทย์ Aestiq Clinic ได้ฟรี&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-center gap-4 flex-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="https://line.me/ti/p/~aestiqclinic.cr" target="_blank" class="bg-green-500 text-white font-bold py-3 px-8 rounded-full hover:bg-green-600 transition"&gt;&lt;i class="fa-brands fa-line mr-2"&gt;&lt;/i&gt; แอดไลน์ส่งรูป&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- PAGE 3: PARTNERS (หน้าพันธมิตร) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="page-partners" class="page-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-hero-trust relative py-20 flex items-center justify-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-content px-4 max-w-4xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-4xl font-bold text-gold-accent mb-4"&gt;มาตรฐานและความเชื่อมั่น&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-300 text-lg"&gt;เราเลือกใช้เฉพาะนวัตกรรมและผลิตภัณฑ์ที่ได้รับการรับรองระดับสากล&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="py-16 px-4 bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-navy-dark mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>แบรนด์ที่เราเลือกใช้</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-500 mb-8 text-sm md:text-base"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ทุกผลิตภัณฑ์คัดสรรจากบริษัทต้นสังกัดที่มีงานวิจัยรองรับ</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ผ่านการรับรองมาตรฐาน US FDA และ อย. ไทย</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>เพื่อให้คนไข้มั่นใจได้ว่าเป็น “ของแท้ ตรวจสอบได้”</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Allergan --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Allergan" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Allergan Aesthetics&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;US FDA | อย. ไทย - Botox® และ Juvéderm® งานวิจัยระดับโลก&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Galderma --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Galderma" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Galderma&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;US FDA - Restylane® และ Dysport® คุณภาพสูง&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Merz --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Merz" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Merz Aesthetics®&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;CE Mark - Belotero® / Radiesse® / Xeomin®&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Neuramis --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Neuramis" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Neuramis®&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;KFDA - ฟิลเลอร์มาตรฐานเกาหลีโดย Medytox&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Aesthema --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Aesthema" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Aesthema&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;TFDA - ผู้นำเข้า e.p.t.q.™&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Aestec Pharma --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Aestec" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Aestec Pharma&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;TFDA - ผู้นำเข้า AESTOX™&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Juvetec --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Juvetec" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Juvetec&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;Authorized - Hugel Toxin™ / Neuramis®&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Quantum Healthcare --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;article class="bg-white rounded-xl shadow border p-4 hover:shadow-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://placehold.co/600x400/ffffff/0A1930?text=Quantum" class="w-full h-32 object-cover mb-4 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-navy-dark"&gt;Quantum Healthcare&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-500"&gt;Official - Ultraformer® III / MPT&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-16 bg-gray-50 p-8 rounded-2xl text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-bold text-navy-dark mb-4"&gt;มั่นใจในทุกการรักษา&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 mb-6"&gt;ยาและอุปกรณ์ทุกชิ้นสั่งตรงจากบริษัทผู้ผลิต ตรวจสอบได้ 100%&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="navigateTo('home', 'contact')" class="bg-navy-dark text-white font-bold py-3 px-8 rounded-full hover:bg-gold-accent"&gt;ติดต่อสอบถาม&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- PAGE 4: GALLERY (หน้าผลงาน - NEW PAGE) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ========================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="page-gallery" class="page-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-hero-gallery relative py-20 flex items-center justify-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-content px-4 max-w-4xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-4xl font-bold text-gold-accent mb-4"&gt;ผลงานและความประทับใจ&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-300 text-lg"&gt;รีวิวจากผู้ใช้จริงและผลลัพธ์ที่คุณมั่นใจได้&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-white py-16 md:py-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 1. Fixed Review Grid (Moved from Team) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-3xl md:text-4xl font-bold text-navy-dark mb-4"&gt;ผลงานล่าสุดของเรา&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-24 h-1 bg-gold-accent mx-auto rounded-full mt-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Row 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885666851.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885695543.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885712719.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885778481.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Row 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885807202.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885778481.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885821510.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="gallery-item group relative overflow-hidden rounded-lg h-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review/refs/heads/main/FB_IMG_1762885891851.jpg" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ศัลยกรรมจมูก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 2. Net Idol Reviews (Moved from Team) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-gray-50 pt-12 pb-12 rounded-2xl mb-16 shadow-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-2xl font-bold text-navy-dark"&gt;รีวิวจาก Influencers&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-500"&gt;ความประทับใจจริงจากผู้ใช้บริการ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-4 md:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="social-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-header"&gt;&lt;i class="fa-brands fa-facebook social-card-header-fb text-blue-600 text-xl mr-2"&gt;&lt;/i&gt;&lt;span class="font-bold text-sm"&gt;Aestiq Clinic&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-image-wrapper h-64 overflow-hidden"&gt;&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review2/refs/heads/main/574899584_122215358864098727_4625152986809671138_n.jpg" class="w-full h-full object-cover"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-footer p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-sm font-bold mb-1"&gt;328,194 ถูกใจ&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-xs text-gray-600"&gt;ตัดสินใจแก้จมูกที่นี่เพราะรีวิวแน่นมากค่ะ คุณหมอให้คำแนะนำดีไซน์ทรงเป๊ะ #AestiqClinic&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="social-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-header"&gt;&lt;i class="fa-brands fa-instagram social-card-header-ig text-pink-600 text-xl mr-2"&gt;&lt;/i&gt;&lt;span class="font-bold text-sm"&gt;aestiqclinic.cr&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-image-wrapper h-64 overflow-hidden"&gt;&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review2/refs/heads/main/487180131_122188147892098727_274863723902030414_n.jpg" class="w-full h-full object-cover"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-footer p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-sm font-bold mb-1"&gt;145,210 likes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-xs text-gray-600"&gt;จบทุกปัญหาที่ Aestiq Clinic ค่ะ ทรงสวยถูกใจมาก #แก้จมูกเชียงราย&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="social-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-header"&gt;&lt;i class="fa-brands fa-tiktok text-black text-xl mr-2"&gt;&lt;/i&gt;&lt;span class="font-bold text-sm"&gt;@aestiqclinic.cr&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-image-wrapper h-64 overflow-hidden"&gt;&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/review2/refs/heads/main/489422887_122189663624098727_7518251840291801244_n.jpg" class="w-full h-full object-cover"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="social-card-footer p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-sm font-bold mb-1"&gt;151.4K &lt;i class="fa-solid fa-heart text-xs text-gray-400"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-xs text-gray-600"&gt;จมูกใหม่ปังมาก! มั่นใจขึ้นเยอะ #รีวิวบิวตี้&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 5. Review Slider (Moved from Team) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="gallery-slider" class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-bold text-navy-dark mb-8"&gt;เสียงตอบรับจากลูกค้า&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="swiper review-slider max-w-5xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="swiper-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="swiper-slide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="review-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl text-gold-accent/50 mb-4"&gt;"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="review-text"&gt;"ประทับใจมากค่ะ คุณหมอมือเบามาก ให้คำแนะนำดี ไม่ยัดเยียดคอร์สเลย พนักงานก็ดูแลดีทุกคน"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h5 class="review-name font-bold mt-4"&gt;- คุณสมหญิง ใจดี&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="swiper-slide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="review-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl text-gold-accent/50 mb-4"&gt;"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="review-text"&gt;"มาทำเลเซอร์รอยสิวที่นี่หลายครั้งแล้วครับ เห็นผลชัดเจนมาก หน้าใสขึ้น รอยดำจางลงเยอะ"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h5 class="review-name font-bold mt-4"&gt;- คุณชาคริต&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="swiper-slide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="review-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl text-gold-accent/50 mb-4"&gt;"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="review-text"&gt;"แก้จมูกที่นี่จบเลยค่ะ ทรงสวยถูกใจ ไม่บวมช้ำเลย คุณหมอเก่งมากๆ"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h5 class="review-name font-bold mt-4"&gt;- คุณวิไล&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="swiper-slide gallery-item group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="gallery-item-image-wrapper h-full rounded-xl overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/reviwe1/2592c5e667301f75c4b88c42bd9842aefa888774/IMG_0588.JPG" class="w-full h-full object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="image-overlay"&gt;&lt;span&gt;ทรงจมูกสาวเกาหลี&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="swiper-slide gallery-item group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="gallery-item-image-wrapper h-full rounded-xl overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/reviwe1/2592c5e667301f75c4b88c42bd9842aefa888774/IMG_0566.JPG" class="w-full h-full object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="image-overlay"&gt;&lt;span&gt;เสริมจมูกครั้งแรก&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="swiper-button-next"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="swiper-button-prev"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="swiper-pagination"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer (Shared) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-navy-dark text-gray-400 py-12 border-t border-gray-800 mt-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;img src="https://raw.githubusercontent.com/kbhuvaphatthanadol-a11y/images/refs/heads/main/AESTIQ-CLINIC-logo_Final_PNG.png" class="h-10 mb-4 brightness-0 invert"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;Aestiq Clinic มิติใหม่แห่งความงามที่คุณเลือกได้&lt;br&gt;มาตรฐานระดับสากล โดยทีมแพทย์ผู้เชี่ยวชาญ&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="text-white font-bold mb-4 text-base"&gt;เมนูลัด&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="javascript:void(0)" onclick="navigateTo('home')" class="hover:text-gold-accent"&gt;หน้าหลัก&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="javascript:void(0)" onclick="navigateTo('partners')" class="hover:text-gold-accent"&gt;มาตรฐาน &amp; พันธมิตร&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="javascript:void(0)" onclick="navigateTo('nose')" class="hover:text-gold-accent"&gt;เคสแก้จมูก&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="javascript:void(0)" onclick="navigateTo('gallery')" class="hover:text-gold-accent"&gt;ผลงาน&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="text-white font-bold mb-4 text-base"&gt;ติดต่อเรา&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex space-x-4 text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://www.facebook.com/Aestiqclinic.cr" target="_blank" class="hover:text-gold-accent"&gt;&lt;i class="fa-brands fa-facebook"&gt;&lt;/i&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://line.me/ti/p/~aestiqclinic.cr" target="_blank" class="hover:text-gold-accent"&gt;&lt;i class="fa-brands fa-line"&gt;&lt;/i&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="https://www.instagram.com/aestiqclinic_cr" target="_blank" class="hover:text-gold-accent"&gt;&lt;i class="fa-brands fa-instagram"&gt;&lt;/i&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="mt-4"&gt;&lt;i class="fa-solid fa-phone mr-2"&gt;&lt;/i&gt; 052-020-696&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center mt-8 pt-8 border-t border-gray-800 text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&amp;copy; 2025 AESTIQ CLINIC. All rights reserved.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Contact Section (Shared hidden Anchor for Home scroll) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="contact" class="hidden"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 1. Router / Navigation Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function navigateTo(pageId, sectionId = null) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Hide all pages</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.page-section').forEach(el =&gt; el.classList.remove('active'));</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Show target page</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const targetPage = document.getElementById('page-' + pageId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (targetPage) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>targetPage.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.scrollTo(0, 0); // Scroll top</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Handle section scroll within Home page</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (pageId === 'home' &amp;&amp; sectionId) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const section = document.getElementById(sectionId);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (section) section.scrollIntoView({ behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Close mobile menu if open</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('mobile-menu').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 2. Mobile Menu Toggle ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const menuBtn = document.getElementById('mobile-menu-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mobileMenu = document.getElementById('mobile-menu');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>menuBtn.addEventListener('click', () =&gt; mobileMenu.classList.toggle('hidden'));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 3. Swiper Init ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>new Swiper('.review-slider', {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loop: true, spaceBetween: 30, slidesPerView: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pagination: { el: '.swiper-pagination', clickable: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>autoplay: { delay: 5000 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 4. AI Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const API_KEY = "AIzaSyDrH6tArTVYdcOrs8uLMatY166de0oNnbU"; // API Key injected by environment</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Text AI</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiSubmitBtn = document.getElementById('ai-submit-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>aiSubmitBtn.addEventListener('click', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const prompt = document.getElementById('ai-prompt').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!prompt) return alert("กรุณาพิมพ์คำถาม");</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiSubmitBtn.classList.add('loading');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resultDiv = document.getElementById('ai-result');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('ai-result-container').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultDiv.innerHTML = "กำลังประมวลผล...";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headers: {'Content-Type': 'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const data = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (data.error) throw new Error(data.error.message);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultDiv.innerHTML = data.candidates[0].content.parts[0].text.replace(/\n/g, '&lt;br&gt;');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultDiv.innerHTML = "เกิดข้อผิดพลาด: " + e.message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aiSubmitBtn.classList.remove('loading');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Image AI (Golden Ratio Analysis)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiImageSubmitBtn = document.getElementById('ai-image-submit-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiImageInput = document.getElementById('ai-image-input');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiImageResultContainer = document.getElementById('ai-image-result-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiImagePreview = document.getElementById('ai-image-preview');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const aiImageResult = document.getElementById('ai-image-result');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>aiImageSubmitBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const file = aiImageInput.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!file) return alert("กรุณาเลือกรูปภาพใบหน้าเพื่อทำการวิเคราะห์");</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Set UI to Loading State</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiImageSubmitBtn.classList.add('loading');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiImageResultContainer.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiImagePreview.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiImageResult.innerHTML = "กำลังอ่านไฟล์และวิเคราะห์โครงหน้า...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reader.onload = async function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const base64Data = e.target.result.split(',')[1]; // Remove 'data:image/jpeg;base64,' prefix</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const mimeType = file.type;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Show Preview</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aiImagePreview.src = e.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aiImagePreview.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const prompt = "วิเคราะห์ใบหน้าในรูปนี้ตามหลักสัดส่วนทองคำ (Golden Ratio) อย่างละเอียด โดยสมมติว่าคุณเป็นผู้เชี่ยวชาญด้านความงามของ Aestiq Clinic: 1. วิเคราะห์รูปหน้าโดยรวม 2. วิเคราะห์สัดส่วน 3 ส่วน (หน้าผาก, จมูก, คาง) 3. แนะนำจุดที่สามารถปรับปรุงได้ด้วยหัตถการ (เช่น ฟิลเลอร์, โบท็อกซ์ หรือศัลยกรรม) เพื่อให้สวยสมส่วนยิ่งขึ้น ตอบเป็นภาษาไทยด้วยน้ำเสียงสุภาพและเป็นมืออาชีพ";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`, {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>headers: {'Content-Type': 'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>body: JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>contents: [{</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>role: "user",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>parts: [</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{ text: prompt },</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{ inlineData: { mimeType: mimeType, data: base64Data } }</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const data = await response.json();</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (data.error) {</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>throw new Error(data.error.message);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const analysisText = data.candidates[0].content.parts[0].text;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Format bold text for better readability</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const formattedText = analysisText</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.replace(/\*\*(.*?)\*\*/g, '&lt;strong class="text-navy-dark"&gt;$1&lt;/strong&gt;')</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.replace(/\n/g, '&lt;br&gt;');</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>aiImageResult.innerHTML = formattedText;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error("AI Error:", error);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>aiImageResult.innerHTML = `&lt;span class="text-red-500"&gt;&lt;i class="fa-solid fa-circle-exclamation"&gt;&lt;/i&gt; ขออภัย เกิดข้อผิดพลาดในการวิเคราะห์: ${error.message}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>aiImageSubmitBtn.classList.remove('loading');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>reader.onerror = function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aiImageResult.innerHTML = "เกิดข้อผิดพลาดในการอ่านไฟล์รูปภาพ";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aiImageSubmitBtn.classList.remove('loading');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>reader.readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
